@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Giridih Envisioning Model</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: full-bleed 3D model, one control panel docked left (bottom sheet on phones) */
+  --ink:#eef0ea; --muted:#a9b1aa; --ground:#12171a; --panel:#1b2226; --line:#2e3a3f;
+  --accent:#e2b24a; --water:#3aa3b5; --green:#7fb069;
+  --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.45;overflow:hidden}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:1px solid var(--line);background:rgba(18,23,26,.88);color:var(--ink);
+  font:600 12px/1.2 var(--body);padding:6px 10px 6px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .25s}
+.pin::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,var(--accent))}
+.pin:hover,.pin[aria-pressed="true"]{border-color:var(--accent)}
+.pin:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pin.off{opacity:0;pointer-events:none}
+.north{position:absolute;transform:translate(-50%,-50%);font:700 12px var(--display);color:var(--muted);letter-spacing:.08em}
+#panel{position:absolute;left:16px;top:16px;bottom:16px;width:330px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:18px 18px 14px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.eyebrow{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font:700 24px/1.1 var(--display);margin:2px 0 0;text-wrap:balance}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none}
+.stats li{border-top:2px solid var(--line);padding-top:6px}
+.stats b{display:block;font:700 17px var(--display);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:11.5px;line-height:1.25;display:block}
+.src{color:var(--muted);font-size:11.5px;margin:-6px 0 0}
+.group{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.group h2{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.ends{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--accent);margin:0}
+.layer{display:flex;align-items:center;gap:9px;cursor:pointer}
+.layer input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.sw{width:10px;height:10px;border-radius:3px;flex:none}
+#info{background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;min-height:74px}
+#info b{display:block;font:700 14px var(--display);margin-bottom:2px}
+#info span{color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button.ctl{font:600 12.5px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
+button.ctl:hover{border-color:var(--accent)}
+.note{color:var(--muted);font-size:11.5px;margin:auto 0 0;border-top:1px solid var(--line);padding-top:10px}
+#fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
+@media (max-width:720px){
+  #panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;max-height:46%;padding:14px;gap:10px}
+  h1{font-size:19px}.stats b{font-size:15px}
+}
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<div id="labels" aria-hidden="false"></div>
+<div id="fallback">This model needs WebGL. Please open it in a current browser.</div>
+
+<aside id="panel" aria-label="Model controls">
+  <div>
+    <p class="eyebrow">Envisioning concept, illustrative</p>
+    <h1>Giridih Open Cast Mine</h1>
+  </div>
+  <ul class="stats">
+    <li><b>122.7 ha</b><span>total lease area</span></li>
+    <li><b>39.87 ha</b><span>land available for repurposing</span></li>
+    <li><b>2.3 MT</b><span>balance reserve</span></li>
+  </ul>
+
+  <div class="group">
+    <h2>Time</h2>
+    <div class="ends"><span>Today</span><span>Vision</span></div>
+    <input type="range" id="time" min="0" max="100" value="100" aria-label="Move between today and the vision">
+  </div>
+
+  <div class="group">
+    <h2>Repurposing options</h2>
+    <label class="layer"><input type="checkbox" id="l-green" checked><span class="sw" style="background:var(--green)"></span>Reclaimed slopes and green cover</label>
+    <label class="layer"><input type="checkbox" id="l-solar" checked><span class="sw" style="background:#3f6fb5"></span>Solar park on the levelled dump</label>
+    <label class="layer"><input type="checkbox" id="l-lake" checked><span class="sw" style="background:var(--water)"></span>Pit lake: fish farming and jetty</label>
+    <label class="layer"><input type="checkbox" id="l-hub" checked><span class="sw" style="background:#d9773f"></span>Skill and livelihood hub</label>
+    <label class="layer"><input type="checkbox" id="l-trail" checked><span class="sw" style="background:#e9dfc8"></span>Eco-park trail and viewing deck</label>
+  </div>
+
+  <div id="info" aria-live="polite"><b>How to use</b><span>Drag to rotate. Scroll or pinch to zoom. Select a marker on the model for details.</span></div>
+
+  <div class="row">
+    <button class="ctl" id="rot" type="button" aria-pressed="true">Pause rotation</button>
+    <button class="ctl" id="reset" type="button">Reset view</button>
+  </div>
+
+  <p class="note">Terrain is schematic, not based on survey data, and vertically exaggerated. The options shown are examples for discussion, not decisions. A site model for exhibition would be built from GIS and LiDAR data.</p>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+  if(!window.THREE||!window.WebGLRenderingContext){document.getElementById('fallback').style.display='flex';return;}
+  var stage=document.getElementById('stage'), labelsEl=document.getElementById('labels');
+  var renderer;
+  try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){document.getElementById('fallback').style.display='flex';return;}
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  stage.appendChild(renderer.domElement);
+  var scene=new THREE.Scene(); scene.background=new THREE.Color(0x12171a);
+  var camera=new THREE.PerspectiveCamera(38,1,10,9000);
+  var HOME=new THREE.Vector3(1780,1300,1950), TARGET=new THREE.Vector3(0,-30,0);
+  camera.position.copy(HOME);
+  var controls=new THREE.OrbitControls(camera,renderer.domElement);
+  controls.target.copy(TARGET); controls.enableDamping=true; controls.dampingFactor=.08;
+  controls.maxPolarAngle=Math.PI*0.47; controls.minDistance=600; controls.maxDistance=3600; controls.enablePan=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  controls.autoRotate=!reduce; controls.autoRotateSpeed=.55;
+
+  scene.add(new THREE.HemisphereLight(0xdfe9f2,0x4a4234,.85));
+  var sun=new THREE.DirectionalLight(0xfff1d6,.95); sun.position.set(-700,900,500); scene.add(sun);
+
+  /* ---------- terrain ---------- */
+  var W=1700,D=1600,SX=170,SZ=160,VE=1.6,WL=-36*VE,BASE=-74*VE;
+  function clamp(x){return x<0?0:x>1?1:x;}
+  function smooth(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t);}
+  function hash(x,z){var s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s);}
+  function vn(x,z){var xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
+    var a=hash(xi,zi),b=hash(xi+1,zi),c=hash(xi,zi+1),d=hash(xi+1,zi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
+  function fbm(x,z){return vn(x,z)*.6+vn(x*2.1+7,z*2.1+3)*.3+vn(x*4.3+1,z*4.3+9)*.1;}
+  /* pit centreline (x, z, half-width); north is -z. Elongated north-south void, as seen from above. */
+  var P=[[-70,-370,95],[-25,-210,150],[25,-50,175],[60,120,200],[40,290,125]];
+  function pitR(x,z){var best=1e9;
+    for(var i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1];
+      var u=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz));
+      var d=Math.hypot(x-(a[0]+u*dx),z-(a[1]+u*dz))/(a[2]+(b[2]-a[2])*u); if(d<best)best=d;}
+    return best*(1+.14*(fbm(x/95,z/95)-.5));}
+  var DUMPS=[[-520,-60,235,330,38],[380,-470,230,165,26],[330,470,190,140,18]];
+  function mound(x,z,m){var r=Math.hypot((x-m[0])/m[2],(z-m[1])/m[3]);return m[4]*(1-smooth(.55,1,r));}
+  function dumpH(x,z){var h=0;for(var i=0;i<DUMPS.length;i++)h=Math.max(h,mound(x,z,DUMPS[i]));return h;}
+  function height(x,z){
+    var r=pitR(x,z), base=(fbm(x/260,z/260)-.5)*14;
+    if(r<1){var d=60*(1-smooth(.2,1,r)), t=Math.round(d/8)*8; return VE*(base*r-(d*.25+t*.75));}
+    return VE*(base+dumpH(x,z));
+  }
+  var geo=new THREE.PlaneGeometry(W,D,SX,SZ); geo.rotateX(-Math.PI/2);
+  var pos=geo.attributes.position, N=pos.count, zone=new Uint8Array(N), shade=new Float32Array(N);
+  for(var i=0;i<N;i++){var x=pos.getX(i),z=pos.getZ(i); pos.setY(i,height(x,z));
+    zone[i]=pitR(x,z)<1.03?1:(dumpH(x,z)>1.5?2:0); shade[i]=fbm(x/40+11,z/40+5);}
+  geo.computeVertexNormals();
+  geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
+  var terrain=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0}));
+  scene.add(terrain);
+  var C=function(h){return new THREE.Color(h);};
+  var TODAY=[[C(0x8f8a5c),C(0x767a4c)],[C(0x6f665c),C(0x93826c)],[C(0x7b684f),C(0x94805f)]];
+  var VISION=[[C(0x6d9150),C(0x587d44)],[C(0x5f8349),C(0x7a8f58)],[C(0x6b8f4c),C(0x82995a)]];
+  var tmpA=new THREE.Color(), tmpB=new THREE.Color();
+  function paint(g){var col=geo.attributes.color;
+    for(var i=0;i<N;i++){var zn=zone[i],s=shade[i];
+      tmpA.copy(TODAY[zn][0]).lerp(TODAY[zn][1],s); tmpB.copy(VISION[zn][0]).lerp(VISION[zn][1],s);
+      var k=g; if(zn===1&&pos.getY(i)<WL+3)k=0; /* lake bed stays rock */
+      tmpA.lerp(tmpB,k); col.setXYZ(i,tmpA.r,tmpA.g,tmpA.b);}
+    col.needsUpdate=true;}
+  /* plinth: the model sits on a base like a table-top exhibit */
+  (function(){var m=new THREE.MeshLambertMaterial({color:0x2a3237,side:THREE.DoubleSide});
+    function strip(pts){var n=pts.length,v=new Float32Array(n*6),idx=[];
+      for(var i=0;i<n;i++){v.set([pts[i][0],pts[i][1],pts[i][2],pts[i][0],BASE,pts[i][2]],i*6);
+        if(i<n-1){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+      var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();
+      scene.add(new THREE.Mesh(g,m));}
+    var e=[[],[],[],[]],sx=W/SX,sz=D/SZ,i,x,z;
+    for(i=0;i<=SX;i++){x=-W/2+i*sx;e[0].push([x,height(x,-D/2),-D/2]);e[1].push([x,height(x,D/2),D/2]);}
+    for(i=0;i<=SZ;i++){z=-D/2+i*sz;e[2].push([-W/2,height(-W/2,z),z]);e[3].push([W/2,height(W/2,z),z]);}
+    e.forEach(strip);
+    var b=new THREE.Mesh(new THREE.BoxGeometry(W+60,16,D+60),new THREE.MeshLambertMaterial({color:0x20272b}));b.position.y=BASE-8;scene.add(b);
+  })();
+
+  /* ---------- water ---------- */
+  var water=new THREE.Mesh(new THREE.PlaneGeometry(560,820),new THREE.MeshPhongMaterial({color:0x2c7f90,shininess:90,specular:0x9fd6e0,transparent:true,opacity:.9}));
+  water.rotation.x=-Math.PI/2; water.position.set(15,WL,-40); scene.add(water);
+
+  /* ---------- seeded random ---------- */
+  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  var dummy=new THREE.Object3D();
+  function inSolar(x,z){var m=DUMPS[0];return Math.hypot((x-m[0])/m[2],(z-m[1])/m[3])<.56;}
+  function inHub(x,z){return x>330&&x<600&&z>-90&&z<170;}
+
+  /* ---------- green cover: trees ---------- */
+  var treePts=[];
+  for(var k=0;k<9000&&treePts.length<1300;k++){var tx=(rnd()-.5)*(W-60),tz=(rnd()-.5)*(D-60),r=pitR(tx,tz),h=height(tx,tz),dh=dumpH(tx,tz),ok=false;
+    if(r<1){ok=r>.6&&h>WL+7;} else if(dh>2){ok=!inSolar(tx,tz)&&rnd()<.8;} else {ok=fbm(tx/170+3,tz/170+8)>.52&&rnd()<.5;}
+    if(ok&&!inHub(tx,tz))treePts.push([tx,h,tz,.7+rnd()*.7,rnd()]);}
+  var trees=new THREE.InstancedMesh(new THREE.ConeGeometry(7,21,6),new THREE.MeshPhongMaterial({flatShading:true,shininess:0}),treePts.length);
+  treePts.forEach(function(p,i){trees.setColorAt(i,new THREE.Color().setHSL(.27+p[4]*.07,.42,.26+p[4]*.1));});
+  if(trees.instanceColor)trees.instanceColor.needsUpdate=true;
+  scene.add(trees);
+  function setTrees(g){treePts.forEach(function(p,i){var s=clamp(g*1.6-p[4]*.6)*p[3]; dummy.position.set(p[0],p[1]+10.5*s,p[2]); dummy.rotation.set(0,0,0); dummy.scale.setScalar(Math.max(s,.0001)); dummy.updateMatrix(); trees.setMatrixAt(i,dummy.matrix);});
+    trees.instanceMatrix.needsUpdate=true; trees.visible=g>.01;}
+
+  /* ---------- solar park ---------- */
+  var panelPts=[],sm=DUMPS[0];
+  for(var px=sm[0]-sm[2]*.55;px<=sm[0]+sm[2]*.55;px+=34)for(var pz=sm[1]-sm[3]*.55;pz<=sm[1]+sm[3]*.55;pz+=15)
+    if(Math.hypot((px-sm[0])/sm[2],(pz-sm[1])/sm[3])<.5)panelPts.push([px,height(px,pz)+3,pz,rnd()]);
+  var panels=new THREE.InstancedMesh(new THREE.BoxGeometry(28,.8,8),new THREE.MeshPhongMaterial({color:0x2f5fa8,shininess:80,specular:0x9ab8e8}),panelPts.length);
+  scene.add(panels);
+  function setPanels(g){panelPts.forEach(function(p,i){var s=clamp(g*1.5-p[3]*.5); dummy.position.set(p[0],p[1],p[2]); dummy.rotation.set(.35,0,0); dummy.scale.set(Math.max(s,.0001),1,Math.max(s,.0001)); dummy.updateMatrix(); panels.setMatrixAt(i,dummy.matrix);});
+    panels.instanceMatrix.needsUpdate=true; panels.visible=g>.01;}
+
+  /* ---------- pit lake: fish cages and jetty ---------- */
+  var lake=new THREE.Group(); scene.add(lake);
+  var cageMat=new THREE.MeshLambertMaterial({color:0xf2efe6});
+  [[-18,-190],[8,-120],[30,-45],[48,35],[58,110],[10,-20],[70,40],[35,170]].forEach(function(c){
+    if(height(c[0],c[1])<WL-4){var t=new THREE.Mesh(new THREE.TorusGeometry(15,1.8,6,20),cageMat);t.rotation.x=Math.PI/2;t.position.set(c[0],WL+1,c[1]);lake.add(t);}});
+  (function(){var z=60,x=60;while(x<400&&height(x,z)<WL)x+=4; /* east shore */
+    var j=new THREE.Mesh(new THREE.BoxGeometry(70,2,9),new THREE.MeshLambertMaterial({color:0xc9b28a}));j.position.set(x-30,WL+1.6,z);lake.add(j);
+    lake.userData.pin=new THREE.Vector3(x-60,WL+14,z);})();
+
+  /* ---------- skill and livelihood hub ---------- */
+  var hub=new THREE.Group(); scene.add(hub);
+  var wall=new THREE.MeshLambertMaterial({color:0xe9e2d2}), roof=new THREE.MeshLambertMaterial({color:0xd9773f});
+  [[440,10,70,20,30],[440,80,46,14,24],[520,-40,30,9,16],[520,0,30,9,16],[520,40,30,9,16]].forEach(function(b){
+    var y=height(b[0],b[1]); var m=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],b[4]),wall);m.position.set(b[0],y+b[3]/2,b[1]);hub.add(m);
+    var r=new THREE.Mesh(new THREE.BoxGeometry(b[2]+6,3,b[4]+6),roof);r.position.set(b[0],y+b[3]+1.5,b[1]);hub.add(r);});
+
+  /* ---------- access road (today and vision) ---------- */
+  (function(){var pts=[];for(var x=W/2-10;x>=250;x-=30){var z=60+Math.sin(x/160)*40;pts.push(new THREE.Vector3(x,height(x,z)+2,z));}
+    var t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,5,5,false),new THREE.MeshLambertMaterial({color:0x4a4640}));scene.add(t);})();
+
+  /* ---------- eco-park trail and viewing deck ---------- */
+  var trail=new THREE.Group(); scene.add(trail);
+  (function(){var pts=[],cx=20,cz=-30;
+    for(var a=0;a<Math.PI*2;a+=Math.PI/24){var rr=120;while(rr<700&&pitR(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr)<1.13)rr+=8;
+      var x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr;pts.push(new THREE.Vector3(x,height(x,z)+2.5,z));}
+    var t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),200,3,5,true),new THREE.MeshLambertMaterial({color:0xe9dfc8}));trail.add(t);
+    var p=pts[26]; var d=new THREE.Mesh(new THREE.BoxGeometry(34,4,22),new THREE.MeshLambertMaterial({color:0xc9b28a}));d.position.set(p.x,p.y+3,p.z);trail.add(d);
+    trail.userData.pin=new THREE.Vector3(p.x,p.y+16,p.z);})();
+
+  /* ---------- markers ---------- */
+  var PINS=[
+    {k:'lake',c:'#3aa3b5',t:'Pit lake',p:lake.userData.pin,d:'The mined-out void already holds water. Options to discuss: fish farming in floating cages, water for irrigation, and a jetty for local recreation.'},
+    {k:'solar',c:'#3f6fb5',t:'Solar park',p:new THREE.Vector3(sm[0],sm[4]*VE+22,sm[1]),d:'The levelled overburden dump could carry ground-mounted solar. It would use part of the 39.87 ha reported as available for repurposing.'},
+    {k:'green',c:'#7fb069',t:'Green cover',p:new THREE.Vector3(DUMPS[1][0],DUMPS[1][4]*VE+26,DUMPS[1][1]),d:'Benches and dump slopes are stabilised and planted with native species. This reduces erosion and dust for neighbouring settlements.'},
+    {k:'hub',c:'#d9773f',t:'Skill and livelihood hub',p:new THREE.Vector3(450,40,20),d:'A training centre and market sheds near the mine entrance link reskilling with local value chains.'},
+    {k:'trail',c:'#e9dfc8',t:'Eco-park trail',p:trail.userData.pin,d:'A rim trail with a viewing deck opens the site to the public and shows the transformation.'}
+  ];
+  var info=document.getElementById('info');
+  PINS.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='pin';b.textContent=p.t;b.style.setProperty('--dot',p.c);b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){PINS.forEach(function(q){q.el.setAttribute('aria-pressed','false');});b.setAttribute('aria-pressed','true');
+      info.innerHTML='';var h=document.createElement('b');h.textContent=p.t;var s=document.createElement('span');s.textContent=p.d;info.appendChild(h);info.appendChild(s);});
+    labelsEl.appendChild(b);p.el=b;});
+  var north=document.createElement('div');north.className='north';north.textContent='N';labelsEl.appendChild(north);
+  var northP=new THREE.Vector3(0,14,-D/2-55), v=new THREE.Vector3();
+
+  /* ---------- state ---------- */
+  var on={green:true,solar:true,lake:true,hub:true,trail:true}, cur={green:-1,solar:-1,lake:-1,hub:-1,trail:-1}, tTarget=1;
+  function apply(){var changed=false;
+    Object.keys(on).forEach(function(k){var goal=on[k]?tTarget:0; if(cur[k]<0){cur[k]=goal;changed=true;return;}
+      var d=goal-cur[k]; if(Math.abs(d)>.002){cur[k]+=d*(reduce?1:.12);changed=true;} else if(cur[k]!==goal){cur[k]=goal;changed=true;}});
+    if(!changed)return;
+    paint(cur.green); setTrees(cur.green); setPanels(cur.solar);
+    lake.visible=cur.lake>.02; lake.children.forEach(function(o){o.scale.setScalar(Math.max(cur.lake,.001));});
+    hub.visible=cur.hub>.02; hub.children.forEach(function(o){o.scale.setScalar(Math.max(cur.hub,.001));});
+    trail.visible=cur.trail>.02; trail.traverse(function(o){if(o.material){o.material.transparent=true;o.material.opacity=cur.trail;}});
+    PINS.forEach(function(p){p.el.classList.toggle('off',cur[p.k]<.45);});
+  }
+  document.getElementById('time').addEventListener('input',function(e){tTarget=e.target.value/100;});
+  Object.keys(on).forEach(function(k){document.getElementById('l-'+k).addEventListener('change',function(e){on[k]=e.target.checked;});});
+  var rotBtn=document.getElementById('rot');
+  function syncRot(){rotBtn.textContent=controls.autoRotate?'Pause rotation':'Rotate model';rotBtn.setAttribute('aria-pressed',String(controls.autoRotate));}
+  rotBtn.addEventListener('click',function(){controls.autoRotate=!controls.autoRotate;syncRot();}); syncRot();
+  document.getElementById('reset').addEventListener('click',function(){camera.position.copy(HOME);controls.target.copy(TARGET);});
+  renderer.domElement.addEventListener('pointerdown',function(){if(controls.autoRotate){controls.autoRotate=false;syncRot();}});
+
+  function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);
+    var wide=w>720; camera.aspect=w/h; camera.setViewOffset(w,h,wide?-170:0,wide?0:h*.2,w,h); camera.updateProjectionMatrix();}
+  window.addEventListener('resize',size); size();
+
+  function place(el,p){v.copy(p).project(camera); var w=stage.clientWidth,h=stage.clientHeight, wide=w>720;
+    var x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h; el.style.left=x+'px'; el.style.top=y+'px'; el.style.visibility=(v.z<1&&(!wide||x>370))?'visible':'hidden';}
+  function frame(){apply(); controls.update(); renderer.render(scene,camera);
+    PINS.forEach(function(p){place(p.el,p.p);}); place(north,northP); requestAnimationFrame(frame);}
+  frame();
+})();
+</script>
+</body>
+</html>
