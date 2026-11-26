@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  /* layout: full-bleed 3D model, one control panel docked left (bottom sheet on phones) */
+  /* layout: full-bleed 3D site model, one control panel docked left (bottom sheet on phones) */
   --ink:#eef0ea; --muted:#a9b1aa; --ground:#12171a; --panel:#1b2226; --line:#2e3a3f;
   --accent:#e2b24a; --water:#3aa3b5; --green:#7fb069;
   --display:"Archivo","Arial Narrow",Arial,sans-serif; --body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;
@@ -21,36 +21,39 @@ body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size
 #stage{position:absolute;inset:0}
 #stage canvas{display:block;width:100%;height:100%;touch-action:none}
 #labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:1px solid var(--line);background:rgba(18,23,26,.88);color:var(--ink);
-  font:600 12px/1.2 var(--body);padding:6px 10px 6px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .25s}
+.pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;border:1px solid var(--line);background:rgba(18,23,26,.9);color:var(--ink);
+  font:600 12px/1.2 var(--body);padding:6px 10px 6px 8px;border-radius:999px;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:6px;transition:opacity .2s}
 .pin::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dot,var(--accent))}
 .pin:hover,.pin[aria-pressed="true"]{border-color:var(--accent)}
-.pin:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.pin.off{opacity:0;pointer-events:none}
-.north{position:absolute;transform:translate(-50%,-50%);font:700 12px var(--display);color:var(--muted);letter-spacing:.08em}
-#panel{position:absolute;left:16px;top:16px;bottom:16px;width:330px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;
-  padding:18px 18px 14px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+.pin:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tag{position:absolute;transform:translate(-50%,-100%);font:500 11px/1.2 var(--body);color:#dfe5dc;background:rgba(18,23,26,.62);padding:3px 7px;border-radius:5px;white-space:nowrap;transition:opacity .2s}
+.tag.ref{background:var(--accent);color:#1a1d1f;font-weight:600}
+.off{opacity:0;pointer-events:none}
+.north{position:absolute;transform:translate(-50%,-50%);font:700 13px var(--display);color:var(--ink);letter-spacing:.08em}
+#panel{position:absolute;left:16px;top:16px;bottom:16px;width:336px;max-width:calc(100% - 32px);background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px 12px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
 .eyebrow{font:600 11px var(--body);letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
 h1{font:700 24px/1.1 var(--display);margin:2px 0 0;text-wrap:balance}
+.where{color:var(--muted);font-size:12.5px;margin:4px 0 0;font-variant-numeric:tabular-nums}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;padding:0;list-style:none}
 .stats li{border-top:2px solid var(--line);padding-top:6px}
 .stats b{display:block;font:700 17px var(--display);font-variant-numeric:tabular-nums}
 .stats span{color:var(--muted);font-size:11.5px;line-height:1.25;display:block}
-.src{color:var(--muted);font-size:11.5px;margin:-6px 0 0}
-.group{border-top:1px solid var(--line);padding-top:12px;display:flex;flex-direction:column;gap:9px}
+.group{border-top:1px solid var(--line);padding-top:9px;display:flex;flex-direction:column;gap:7px}
 .group h2{font:600 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
 .ends{display:flex;justify-content:space-between;font-weight:600;font-size:13px}
 input[type=range]{width:100%;accent-color:var(--accent);margin:0}
 .layer{display:flex;align-items:center;gap:9px;cursor:pointer}
-.layer input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.layer input{accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none}
 .sw{width:10px;height:10px;border-radius:3px;flex:none}
-#info{background:rgba(255,255,255,.04);border-radius:10px;padding:10px 12px;min-height:74px}
+#info{background:rgba(255,255,255,.04);border-radius:10px;padding:9px 12px;min-height:58px}
 #info b{display:block;font:700 14px var(--display);margin-bottom:2px}
 #info span{color:var(--muted)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
 button.ctl{font:600 12.5px var(--body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 11px;cursor:pointer}
 button.ctl:hover{border-color:var(--accent)}
 .note{color:var(--muted);font-size:11.5px;margin:auto 0 0;border-top:1px solid var(--line);padding-top:10px}
+.note a{color:var(--ink)}
 #fallback{position:absolute;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
 @media (max-width:720px){
   #panel{left:8px;right:8px;top:auto;bottom:8px;width:auto;max-width:none;max-height:46%;padding:14px;gap:10px}
@@ -60,13 +63,14 @@ button.ctl:hover{border-color:var(--accent)}
 </head>
 <body>
 <div id="stage"></div>
-<div id="labels" aria-hidden="false"></div>
+<div id="labels"></div>
 <div id="fallback">This model needs WebGL. Please open it in a current browser.</div>
 
 <aside id="panel" aria-label="Model controls">
   <div>
     <p class="eyebrow">Envisioning concept, illustrative</p>
     <h1>Giridih Open Cast Mine</h1>
+    <p class="where">24.17678° N, 86.25299° E · Giridih, Jharkhand</p>
   </div>
   <ul class="stats">
     <li><b>122.7 ha</b><span>total lease area</span></li>
@@ -83,10 +87,16 @@ button.ctl:hover{border-color:var(--accent)}
   <div class="group">
     <h2>Repurposing options</h2>
     <label class="layer"><input type="checkbox" id="l-green" checked><span class="sw" style="background:var(--green)"></span>Reclaimed slopes and green cover</label>
-    <label class="layer"><input type="checkbox" id="l-solar" checked><span class="sw" style="background:#3f6fb5"></span>Solar park on the levelled dump</label>
+    <label class="layer"><input type="checkbox" id="l-solar" checked><span class="sw" style="background:#3f6fb5"></span>Solar park on the south-east dump</label>
     <label class="layer"><input type="checkbox" id="l-lake" checked><span class="sw" style="background:var(--water)"></span>Pit lake: fish farming and jetty</label>
     <label class="layer"><input type="checkbox" id="l-hub" checked><span class="sw" style="background:#d9773f"></span>Skill and livelihood hub</label>
     <label class="layer"><input type="checkbox" id="l-trail" checked><span class="sw" style="background:#e9dfc8"></span>Eco-park trail and viewing deck</label>
+  </div>
+
+  <div class="group">
+    <h2>Map</h2>
+    <label class="layer"><input type="checkbox" id="m-labels" checked>Place labels</label>
+    <label class="layer"><input type="checkbox" id="m-outline" checked><span class="sw" style="background:var(--accent)"></span>Quarry outline</label>
   </div>
 
   <div id="info" aria-live="polite"><b>How to use</b><span>Drag to rotate. Scroll or pinch to zoom. Select a marker on the model for details.</span></div>
@@ -96,154 +106,224 @@ button.ctl:hover{border-color:var(--accent)}
     <button class="ctl" id="reset" type="button">Reset view</button>
   </div>
 
-  <p class="note">Terrain is schematic, not based on survey data, and vertically exaggerated. The options shown are examples for discussion, not decisions. A site model for exhibition would be built from GIS and LiDAR data.</p>
+  <p class="note">Terrain: SRTM 30 m elevation data from 2000, heights shown threefold. Roads, rail spur, stream, pond and quarry outline: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Lake outline, tracks and settlements traced from a satellite view, accurate to about 50 m. Lake level and depth are assumed. Options are examples for discussion, not decisions.</p>
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
+var SITE={"dem":[[30,33,33,34,36,37,40,41,40,38,32,33,33,34,38,40,42,43,44,44,49,52,53,54,53,48,46,44,42,43,47,48,46,45,44,44,42,43,41,37,36],[29,34,33,32,32,33,37,39,40,38,35,32,33,35,39,38,41,42,43,45,47,52,54,52,51,48,42,41,41,41,44,46,48,47,47,46,42,40,37,35,36],[30,33,32,32,32,33,35,36,37,36,32,32,33,36,40,40,41,42,43,46,48,51,52,49,47,46,41,40,40,39,42,43,44,48,47,46,45,40,35,31,36],[33,34,30,32,31,31,32,33,33,31,31,33,34,34,38,37,40,43,43,44,45,48,49,50,48,46,42,40,39,40,40,39,41,44,43,42,44,41,34,30,30],[30,33,30,32,30,28,29,32,31,28,31,33,35,36,36,36,38,41,43,42,42,45,49,50,49,47,45,42,39,38,37,36,36,37,38,39,41,41,34,30,29],[27,25,28,30,29,28,28,31,30,29,30,32,34,35,34,36,41,44,42,39,39,40,44,49,49,48,47,44,41,38,35,36,36,35,37,36,35,35,33,28,27],[25,24,26,30,30,28,27,28,29,28,28,28,32,33,33,34,36,41,41,37,38,39,41,46,46,47,46,44,41,41,37,35,36,36,35,33,32,31,31,28,27],[24,25,28,31,30,27,24,25,26,27,27,29,29,31,37,36,36,38,36,34,35,36,39,43,43,43,44,43,40,42,40,40,38,36,33,31,30,30,28,27,26],[24,23,27,31,30,26,24,26,28,28,27,27,29,40,46,40,36,35,33,32,33,33,36,38,39,39,41,42,37,39,43,42,42,38,33,31,31,30,28,27,26],[26,21,26,30,29,26,27,26,27,29,30,28,28,39,41,39,34,35,34,31,31,31,33,34,36,35,38,39,36,34,39,41,41,39,35,34,33,31,29,26,25],[26,23,26,29,28,30,26,24,25,29,32,32,29,36,37,37,35,34,35,32,30,29,29,31,31,30,33,34,34,33,36,38,38,37,36,34,32,32,32,27,27],[26,24,26,27,30,31,26,23,24,25,29,29,27,30,30,41,48,39,36,34,32,30,28,28,29,29,29,29,31,33,33,34,35,35,36,34,32,33,29,28,27],[24,23,22,25,28,26,24,24,25,23,19,18,19,27,35,46,50,44,35,33,34,30,29,27,27,26,27,26,25,26,28,29,29,32,34,34,33,31,28,28,25],[23,23,23,26,26,26,23,24,23,15,8,8,14,22,31,43,48,44,36,37,37,34,31,26,25,26,26,24,23,25,26,26,26,27,31,31,31,31,28,28,25],[26,23,23,24,24,24,21,23,22,12,7,7,8,12,23,36,43,39,37,38,39,36,32,26,23,25,22,20,21,22,24,25,28,28,31,33,31,31,27,26,25],[31,27,25,25,25,21,20,23,27,22,20,19,22,18,24,36,39,36,34,35,36,36,31,27,23,20,19,20,21,21,24,26,29,30,32,34,34,33,30,27,24],[35,33,28,24,22,20,21,25,38,42,39,32,32,28,28,36,39,37,30,32,33,34,34,30,27,21,20,21,20,19,20,25,29,32,33,35,35,34,32,29,28],[39,39,35,27,22,22,21,25,44,50,46,35,30,24,24,30,38,43,34,28,29,31,34,31,26,20,20,19,19,19,19,24,27,31,34,38,37,34,33,30,29],[45,42,36,29,23,21,18,21,38,49,48,41,39,26,22,27,35,43,42,30,25,27,27,27,24,21,20,18,16,18,20,23,25,27,34,38,36,34,30,30,27],[47,40,35,31,25,21,16,20,31,44,52,53,43,32,25,25,31,43,48,39,27,25,25,24,21,20,17,16,15,16,18,20,24,26,29,37,33,28,27,26,24],[47,42,37,34,27,26,21,23,25,33,48,57,45,36,24,21,28,40,49,42,29,24,22,21,22,20,17,16,16,16,16,20,21,23,26,29,26,23,23,23,20],[52,47,42,39,39,37,32,22,21,27,39,51,46,35,24,21,28,35,43,47,38,33,25,21,20,19,18,16,15,14,15,17,18,21,23,25,22,21,24,22,18],[53,52,45,45,46,45,44,30,21,22,26,41,46,35,25,22,29,31,34,40,44,45,32,24,21,19,18,17,15,14,15,15,20,23,23,24,21,20,19,20,19],[55,54,50,50,47,45,45,34,23,18,21,30,40,31,25,21,25,26,25,28,39,42,34,25,23,19,18,16,18,16,12,15,18,21,23,22,20,18,18,19,17],[50,52,50,50,44,39,37,31,24,21,16,19,28,25,20,23,27,25,20,24,34,43,37,27,23,21,19,15,13,14,13,13,17,17,20,18,17,17,19,18,18],[48,47,45,43,40,35,31,27,24,23,19,21,21,19,20,25,31,28,22,21,28,41,47,36,28,23,19,17,12,13,14,13,16,18,17,16,16,20,20,19,18],[45,44,41,39,37,33,31,27,25,22,22,24,19,17,19,24,27,23,23,23,28,39,46,44,35,24,20,17,15,14,15,14,14,17,15,14,16,20,20,17,17],[41,40,37,35,35,32,32,29,26,24,21,22,19,15,16,19,20,16,18,20,28,38,46,45,40,27,23,20,18,16,14,13,13,14,13,15,18,19,19,17,15],[40,36,35,34,32,29,30,30,28,27,25,22,22,17,18,19,25,26,26,30,35,39,40,42,43,32,24,21,18,16,13,11,13,12,11,15,17,18,16,13,14],[39,34,34,33,31,28,28,25,26,29,28,23,22,19,22,26,29,31,30,37,40,35,39,44,48,39,27,20,15,14,12,12,12,12,12,14,15,16,13,12,13],[39,34,31,30,31,29,26,23,23,24,26,24,24,19,20,27,29,34,33,34,35,32,38,41,42,37,26,21,17,14,11,11,11,10,12,13,15,16,15,12,11],[33,30,29,29,27,27,27,24,21,20,19,19,20,16,14,20,24,23,22,24,24,25,32,32,31,28,23,20,18,14,10,12,10,9,10,11,14,15,15,13,10],[31,31,31,29,25,23,23,23,22,22,20,19,18,16,15,18,19,18,19,15,17,18,19,20,20,22,19,20,18,14,12,13,11,9,10,11,14,13,12,11,8],[32,30,29,26,24,23,24,24,22,25,26,22,23,23,20,19,18,20,19,13,13,16,16,15,18,14,14,19,17,16,14,14,13,11,9,10,12,13,11,10,8],[30,28,27,28,26,26,26,24,23,29,32,29,28,25,24,20,18,19,18,14,13,14,15,13,15,14,14,13,14,15,12,11,13,12,7,8,8,10,11,11,9],[31,30,30,31,29,28,30,30,30,30,33,32,29,28,27,23,19,18,17,15,16,15,13,12,11,12,13,11,10,14,12,11,15,14,9,10,10,7,11,12,11],[35,34,33,34,33,32,34,32,31,33,33,32,28,30,28,25,20,19,19,16,17,17,17,15,13,14,13,12,11,12,14,15,15,13,11,11,6,5,9,10,13],[39,39,36,38,37,32,36,35,35,36,34,31,27,26,25,22,19,20,19,16,16,17,19,16,16,14,12,9,14,15,14,15,11,10,11,8,4,3,4,6,7],[42,41,39,41,39,36,37,37,36,33,31,31,26,23,21,20,20,18,18,16,17,15,18,16,15,15,15,14,15,14,14,13,14,13,14,10,5,2,4,4,4],[42,41,40,41,38,37,37,39,36,32,30,28,23,23,21,21,20,19,18,18,17,16,18,17,18,15,16,14,15,13,13,11,12,12,12,11,4,3,3,4,5],[40,44,43,42,41,40,41,40,38,34,31,26,25,23,22,20,20,18,19,18,16,15,15,17,20,15,14,14,13,13,13,11,11,9,9,10,8,4,0,5,5]],"demBase":253,"ref":[-294.5,-331.8],"lake":[[-681.1,-207.4],[-685.9,-197.8],[-680.1,-190.1],[-653.2,-176.6],[-630.1,-155.4],[-613.7,-149.7],[-601.2,-139.1],[-564.6,-126.6],[-536.7,-100.6],[-498.2,-95.8],[-453.0,-77.5],[-435.6,-60.2],[-428.9,-43.8],[-407.7,-15.9],[-401.0,13.0],[-383.7,41.9],[-391.4,125.6],[-399.1,142.0],[-398.1,193.9],[-381.7,214.2],[-381.7,235.3],[-394.3,254.6],[-402.9,284.4],[-396.2,329.7],[-404.8,378.7],[-396.2,405.7],[-350.9,443.2],[-305.7,443.2],[-277.8,435.5],[-228.7,443.2],[-210.4,436.5],[-167.1,397.0],[-153.6,375.9],[-163.3,352.8],[-149.8,325.8],[-145.9,300.8],[-160.4,282.5],[-178.7,229.6],[-167.1,217.0],[-150.7,215.1],[-130.5,192.0],[-110.3,178.5],[-106.5,155.4],[-115.1,151.6],[-134.4,163.1],[-169.0,129.5],[-178.7,105.4],[-222.0,55.3],[-218.1,10.1],[-223.9,-4.3],[-259.5,-34.2],[-282.6,-71.7],[-295.1,-82.3],[-310.5,-81.3],[-324.0,-89.0],[-330.7,-88.1],[-347.1,-72.7],[-355.8,-72.7],[-415.4,-144.9],[-427.0,-178.5],[-426.0,-199.7],[-469.3,-224.7],[-491.5,-245.9],[-500.1,-248.8],[-520.3,-245.0],[-543.4,-251.7],[-584.8,-240.1],[-633.0,-196.8],[-663.8,-210.3]],"quarry":[[321.9,-50.9],[373.7,148.2],[303.6,382.7],[273.2,567.4],[-125.9,608.3],[-549.4,556.3],[-656.0,256.6],[-703.7,-66.4],[-850.0,-317.4],[-791.1,-538.6],[-517.9,-595.0],[-352.4,-353.9],[-120.8,-414.8],[112.7,-331.8],[321.9,-50.9]],"rail":[[3387.7,2322.6],[3397.9,2126.8],[3387.7,2077.1],[3340.0,2014.0],[3204.9,1911.2],[3071.9,1751.9],[2917.5,1633.6],[2817.0,1608.1],[2571.2,1598.2],[2476.8,1572.7],[2245.3,1409.0],[2131.5,1329.4],[2065.5,1292.9],[1952.8,1256.4],[1878.7,1247.6],[1816.7,1213.3],[1393.3,955.6],[1340.5,901.4],[1302.9,824.0],[1274.5,731.1],[1250.1,690.1],[1217.6,657.0],[1096.7,543.0],[776.9,256.6]],"wood":[[-6951.1,-794.1],[-7086.2,150.4],[-5420.7,616.0],[-3544.1,1806.1],[-3112.5,1450.0],[-2631.2,579.5],[-1298.8,-254.4],[-2174.2,-1026.4],[-3223.2,-1652.4],[-3890.4,-2694.2],[-4839.9,-2485.2],[-6481.9,-3270.4],[-8135.2,-3576.8],[-9227.8,-4372.0],[-10101.2,-4529.1],[-11933.1,-4303.4],[-11794.0,-4060.1],[-10065.6,-4060.1],[-9630.0,-3678.6],[-8216.4,-2742.9],[-6104.2,-2239.7],[-6226.0,-1477.6],[-6951.1,-794.1]],"pond":[[599.1,-503.2],[611.3,-504.3],[616.4,-509.9],[618.4,-520.9],[619.5,-536.4],[617.4,-554.1],[603.2,-582.9],[594.1,-587.3],[563.6,-587.3],[555.5,-584.0],[547.4,-576.2],[541.3,-564.1],[537.2,-544.2],[537.2,-529.8],[540.2,-518.7],[544.3,-514.3],[549.4,-509.9],[561.6,-504.3],[584.9,-503.2],[599.1,-503.2]],"stream":[[-88.3,716.7],[-64.0,725.5],[-53.8,741.0],[-42.7,769.8],[-37.6,793.0],[-40.6,803.0],[-44.7,828.4],[-49.8,848.3],[-32.5,866.0],[18.3,876.0],[40.6,881.5],[77.2,899.2],[105.6,912.5],[143.2,919.1],[168.6,915.8],[191.9,899.2],[212.2,894.8],[232.5,892.5],[257.9,893.6],[277.2,899.2],[293.5,918.0],[310.7,927.9],[336.1,936.8],[361.5,940.1],[390.0,943.4],[407.2,943.4],[421.4,940.1],[432.6,933.5],[435.6,920.2],[435.6,906.9],[438.7,892.5],[449.9,884.8],[473.2,883.7],[496.6,881.5],[519.9,881.5],[559.5,885.9],[606.3,888.1],[643.8,890.3],[673.3,890.3],[695.6,887.0],[724.1,884.8],[744.4,883.7],[771.8,885.9],[801.2,888.1],[834.7,909.1],[885.5,926.8],[903.8,929.0],[926.1,927.9],[938.3,924.6],[948.5,914.7],[971.8,868.2],[978.9,839.5],[990.1,825.1],[1002.3,818.4],[1024.6,818.4],[1048.0,822.9],[1069.3,835.0],[1092.7,849.4],[1111.0,858.3],[1125.2,889.2],[1130.3,923.5],[1117.1,947.8],[1109.9,962.2],[1096.7,985.4],[1087.6,1006.5],[1076.4,1057.3],[1082.5,1093.8],[1116.0,1153.6],[1185.1,1255.3],[1203.4,1332.7],[1209.5,1356.0],[1230.8,1388.0],[1237.9,1419.0],[1251.1,1440.0],[1274.5,1444.4],[1294.8,1392.5],[1349.6,1381.4],[1377.0,1383.6],[1422.7,1404.6]],"roadsMain":[[[1202.4,-1526.3],[1192.2,-1494.2],[1159.7,-1437.8],[1147.5,-1411.3],[1127.2,-1372.5],[1105.9,-1331.6],[1089.6,-1268.6],[1058.2,-1176.8],[1022.6,-1112.6],[1013.5,-1096.0],[952.5,-964.4],[924.1,-904.7],[908.9,-877.1],[902.8,-852.7],[871.3,-722.2],[873.3,-685.7],[882.5,-666.9],[923.1,-618.3],[926.1,-605.0],[930.2,-564.1],[939.3,-541.9],[938.3,-456.8],[962.7,-372.7],[990.1,-339.5],[1033.8,-301.9],[1069.3,-244.4],[1079.5,-230.0],[1141.4,-204.6],[1215.6,-157.1],[1237.9,-142.7],[1248.0,-134.9],[1254.1,-113.9],[1252.1,-81.8],[1199.3,90.7],[1171.9,212.4],[1165.8,224.5],[1147.5,258.8],[1139.4,274.3],[1124.2,297.5],[1103.8,381.6],[1094.7,474.5],[1093.7,494.4],[1104.9,516.5],[1247.0,626.0]]],"roadsMinor":[[[1215.6,-157.1],[1130.3,-157.1],[1084.6,-155.9],[985.0,-155.9],[952.5,-160.4],[885.5,-173.6]],[[952.5,-160.4],[968.8,-215.7],[975.9,-287.6]],[[1130.3,-157.1],[1122.1,-117.2],[1113.0,-105.1],[1074.4,-66.4],[1054.1,-43.1],[1016.5,3.3],[993.2,23.2],[953.6,53.1],[939.3,68.6],[920.0,110.6],[888.6,163.7],[876.4,186.9],[864.2,226.7],[856.1,232.3]],[[953.6,53.1],[976.9,67.5],[996.2,85.2],[991.1,102.9]]],"roadsTraced":[[[-953.5,-849.4],[-799.5,-791.7],[-741.7,-772.4],[-453.0,-830.2],[-299.0,-753.2],[-241.2,-695.4],[-222.0,-522.2],[-145.0,-445.2],[-137.3,-348.9],[-29.5,-310.4],[86.0,-271.9],[143.8,-214.2],[240.0,-271.9],[394.0,-310.4],[586.5,-302.7],[678.9,-287.3]],[[143.8,-214.2],[163.0,-117.9],[186.1,-17.8],[263.1,74.6],[355.5,151.6],[471.0,267.1],[586.5,344.1],[678.9,405.7]],[[394.0,-310.4],[586.5,-248.8],[663.5,-117.9],[678.9,-2.4]],[[-992.0,1083.3],[-684.0,1056.3],[-376.0,1025.5],[-29.5,1017.8],[240.0,1037.1],[509.5,1056.3],[678.9,1106.4]],[[-934.2,921.6],[-799.5,863.8],[-645.5,883.1],[-560.8,921.6],[-414.5,998.6],[-337.5,1025.5],[-222.0,921.6],[-175.8,829.2],[47.5,806.1],[201.5,767.6],[355.5,767.6],[509.5,690.6],[678.9,636.7]],[[-1550.2,20.7],[-1415.5,-60.2],[-1338.5,-225.7],[-1146.0,-310.4],[-992.0,-271.9],[-915.0,-194.9]],[[-838.0,-656.9],[-907.3,-464.4],[-934.2,-310.4],[-915.0,-194.9],[-884.2,-21.7],[-799.5,5.3]],[[-1550.2,382.6],[-1338.5,382.6],[-1107.5,382.6],[-953.5,305.6],[-838.0,267.1],[-780.2,401.8],[-741.7,536.6]]],"haul":[[[-799.5,5.3],[-741.7,-98.7],[-626.2,-194.9],[-568.5,-310.4],[-530.0,-445.2],[-414.5,-464.4],[-299.0,-406.7],[-241.2,-310.4],[-145.0,-271.9],[-87.2,-117.9],[-29.5,16.8],[86.0,74.6],[105.3,190.1],[9.0,286.3],[-29.5,382.6],[9.0,421.1]],[[-414.5,344.1],[-395.2,478.8],[-337.5,505.8],[-241.2,478.8],[-125.7,382.6],[-48.7,344.1],[9.0,401.8]],[[-626.2,-194.9],[-549.2,-21.7],[-433.7,55.3],[-414.5,267.1],[-414.5,344.1]]],"settle":[{"a":[-1300.0,-830.2],"b":[-1049.7,-406.7],"n":60},{"a":[-934.2,806.1],"b":[-299.0,1114.1],"n":90},{"a":[182.3,-868.7],"b":[663.5,-656.9],"n":55},{"a":[374.8,459.6],"b":[663.5,1094.8],"n":70},{"a":[-607.0,-868.7],"b":[-414.5,-772.4],"n":12}],"office":[-68.0,-433.6],"bare":[{"c":[-626.2,36.1],"r":150},{"c":[-229.7,594.3],"r":70},{"c":[-645.5,-233.4],"r":110}],"jetty":[-214.3,5.3],"pin":[-352.9,-87.1]};
 (function(){
   if(!window.THREE||!window.WebGLRenderingContext){document.getElementById('fallback').style.display='flex';return;}
-  var stage=document.getElementById('stage'), labelsEl=document.getElementById('labels');
-  var renderer;
+  var stage=document.getElementById('stage'), labelsEl=document.getElementById('labels'), renderer;
   try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){document.getElementById('fallback').style.display='flex';return;}
   renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
   stage.appendChild(renderer.domElement);
   var scene=new THREE.Scene(); scene.background=new THREE.Color(0x12171a);
-  var camera=new THREE.PerspectiveCamera(38,1,10,9000);
-  var HOME=new THREE.Vector3(1780,1300,1950), TARGET=new THREE.Vector3(0,-30,0);
+  var camera=new THREE.PerspectiveCamera(38,1,10,16000);
+  var HOME=new THREE.Vector3(1650,2200,3600), TARGET=new THREE.Vector3(-60,20,40);
   camera.position.copy(HOME);
   var controls=new THREE.OrbitControls(camera,renderer.domElement);
   controls.target.copy(TARGET); controls.enableDamping=true; controls.dampingFactor=.08;
-  controls.maxPolarAngle=Math.PI*0.47; controls.minDistance=600; controls.maxDistance=3600; controls.enablePan=false;
+  controls.maxPolarAngle=Math.PI*0.47; controls.minDistance=500; controls.maxDistance=8000; controls.enablePan=false;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  controls.autoRotate=!reduce; controls.autoRotateSpeed=.55;
+  controls.autoRotate=!reduce; controls.autoRotateSpeed=.45;
+  scene.add(new THREE.HemisphereLight(0xdfe9f2,0x4a4234,.72));
+  var sun=new THREE.DirectionalLight(0xfff1d6,.72); sun.position.set(-900,1400,700); scene.add(sun);
 
-  scene.add(new THREE.HemisphereLight(0xdfe9f2,0x4a4234,.85));
-  var sun=new THREE.DirectionalLight(0xfff1d6,.95); sun.position.set(-700,900,500); scene.add(sun);
-
-  /* ---------- terrain ---------- */
-  var W=1700,D=1600,SX=170,SZ=160,VE=1.6,WL=-36*VE,BASE=-74*VE;
+  /* ---------- geography: metres east (x) and south (z) of the model centre ---------- */
+  var W=2640,D=2434,SX=220,SZ=200,VE=3,WLr=272,BASE=-45,RING=110;
+  var LON_M=1.0155,LAT_M=1.106,DEM=SITE.dem,NG=DEM.length;
   function clamp(x){return x<0?0:x>1?1:x;}
   function smooth(a,b,x){var t=clamp((x-a)/(b-a));return t*t*(3-2*t);}
   function hash(x,z){var s=Math.sin(x*127.1+z*311.7)*43758.5453;return s-Math.floor(s);}
   function vn(x,z){var xi=Math.floor(x),zi=Math.floor(z),xf=x-xi,zf=z-zi,u=xf*xf*(3-2*xf),v=zf*zf*(3-2*zf);
     var a=hash(xi,zi),b=hash(xi+1,zi),c=hash(xi,zi+1),d=hash(xi+1,zi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
   function fbm(x,z){return vn(x,z)*.6+vn(x*2.1+7,z*2.1+3)*.3+vn(x*4.3+1,z*4.3+9)*.1;}
-  /* pit centreline (x, z, half-width); north is -z. Elongated north-south void, as seen from above. */
-  var P=[[-70,-370,95],[-25,-210,150],[25,-50,175],[60,120,200],[40,290,125]];
-  function pitR(x,z){var best=1e9;
-    for(var i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],dx=b[0]-a[0],dz=b[1]-a[1];
-      var u=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz));
-      var d=Math.hypot(x-(a[0]+u*dx),z-(a[1]+u*dz))/(a[2]+(b[2]-a[2])*u); if(d<best)best=d;}
-    return best*(1+.14*(fbm(x/95,z/95)-.5));}
-  var DUMPS=[[-520,-60,235,330,38],[380,-470,230,165,26],[330,470,190,140,18]];
-  function mound(x,z,m){var r=Math.hypot((x-m[0])/m[2],(z-m[1])/m[3]);return m[4]*(1-smooth(.55,1,r));}
-  function dumpH(x,z){var h=0;for(var i=0;i<DUMPS.length;i++)h=Math.max(h,mound(x,z,DUMPS[i]));return h;}
-  function height(x,z){
-    var r=pitR(x,z), base=(fbm(x/260,z/260)-.5)*14;
-    if(r<1){var d=60*(1-smooth(.2,1,r)), t=Math.round(d/8)*8; return VE*(base*r-(d*.25+t*.75));}
-    return VE*(base+dumpH(x,z));
-  }
+  function cr(p0,p1,p2,p3,t){return .5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t*t+(-p0+3*p1-3*p2+p3)*t*t*t);}
+  function dv(i,j){i=i<0?0:i>NG-1?NG-1:i;j=j<0?0:j>NG-1?NG-1:j;return DEM[i][j];}
+  /* elevation above sea level from the SRTM grid, smoothly interpolated */
+  function elev(x,z){var j=(x/LON_M+1550-250)/65,i=(1950-(850-z/LAT_M))/55;
+    var i0=Math.floor(i),j0=Math.floor(j),fi=i-i0,fj=j-j0,r=[];
+    for(var k=-1;k<3;k++)r.push(cr(dv(i0+k,j0-1),dv(i0+k,j0),dv(i0+k,j0+1),dv(i0+k,j0+2),fj));
+    return SITE.demBase+cr(r[0],r[1],r[2],r[3],fi);}
+  function inPoly(x,z,p){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];
+    if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+  function distPoly(x,z,p){var best=1e12;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[j],b=p[i],dx=b[0]-a[0],dz=b[1]-a[1];
+      var u=clamp(((x-a[0])*dx+(z-a[1])*dz)/(dx*dx+dz*dz||1)),ex=x-(a[0]+u*dx),ez=z-(a[1]+u*dz),d=ex*ex+ez*ez;if(d<best)best=d;}
+    return Math.sqrt(best);}
+  var LAKE=SITE.lake, QUARRY=SITE.quarry.slice(0,-1);
+  var lb=[1e9,1e9,-1e9,-1e9];LAKE.forEach(function(p){lb[0]=Math.min(lb[0],p[0]);lb[1]=Math.min(lb[1],p[1]);lb[2]=Math.max(lb[2],p[0]);lb[3]=Math.max(lb[3],p[1]);});
+  /* signed distance to the lake shore: negative on the water */
+  function lakeD(x,z){if(x<lb[0]-RING-5||x>lb[2]+RING+5||z<lb[1]-RING-5||z>lb[3]+RING+5)return 1e6;
+    var d=distPoly(x,z,LAKE);return inPoly(x,z,LAKE)?-d:d;}
+  function realH(x,z){var e=elev(x,z),d=lakeD(x,z);
+    if(d<=0)return WLr-Math.min(14,2+(-d)*.14);
+    if(d<RING){var t=smooth(0,RING,d),top=Math.max(e,WLr+1.5),rise=(top-WLr-1.5)*t,st=Math.round(rise/5)*5;
+      var qw=.7*(1-smooth(RING*.65,RING,d));return WLr+1.5+rise*(1-qw)+st*qw+(e<WLr+1.5?(e-WLr-1.5)*smooth(RING*.5,RING,d):0);}
+    return e;}
+  function height(x,z){return (realH(x,z)-SITE.demBase)*VE;}
+  var WL=(WLr-SITE.demBase)*VE;
+
+  /* ---------- terrain ---------- */
   var geo=new THREE.PlaneGeometry(W,D,SX,SZ); geo.rotateX(-Math.PI/2);
-  var pos=geo.attributes.position, N=pos.count, zone=new Uint8Array(N), shade=new Float32Array(N);
-  for(var i=0;i<N;i++){var x=pos.getX(i),z=pos.getZ(i); pos.setY(i,height(x,z));
-    zone[i]=pitR(x,z)<1.03?1:(dumpH(x,z)>1.5?2:0); shade[i]=fbm(x/40+11,z/40+5);}
+  var pos=geo.attributes.position,N=pos.count,cT=new Float32Array(N*3),cV=new Float32Array(N*3),tmpA=new THREE.Color(),tmpB=new THREE.Color();
+  var K=function(h){return new THREE.Color(h);};
+  var landA=K(0x8b9358),landB=K(0xa79f66),landC=K(0x70804a),dist1=K(0x8f8676),dist2=K(0xb5a98f),rock1=K(0x70685f),rock2=K(0x978c7e),bed=K(0x4c5a57);
+  var vLand=K(0x7f9458),vQuarry=K(0x648a49),vWall=K(0x5f8046);
+  function bareF(x,z){var f=0;SITE.bare.forEach(function(b){f=Math.max(f,1-smooth(b.r*.4,b.r,Math.hypot(x-b.c[0],z-b.c[1])));});return f;}
+  for(var i=0;i<N;i++){var x=pos.getX(i),z=pos.getZ(i),h=height(x,z);pos.setY(i,h);
+    var d=lakeD(x,z),q=inPoly(x,z,QUARRY),n1=fbm(x/55+11,z/55+5),n2=fbm(x/260+3,z/260+8);
+    tmpA.copy(landA).lerp(landB,smooth(.35,.7,n2)).lerp(landC,smooth(.5,.8,n1)*.6); tmpB.copy(vLand).lerp(landC,n1*.5);
+    if(q){tmpA.lerp(tmpA.clone().lerp(dist1,.75).lerp(dist2,n1*.5),.85); tmpA.lerp(dist2,bareF(x,z)*.8); tmpB.copy(vQuarry).lerp(landC,n1*.45);}
+    if(d<RING){var w=1-smooth(RING*.4,RING,d);tmpA.lerp(tmpA.clone().copy(rock1).lerp(rock2,n1),w); tmpB.lerp(vWall,w*.7);}
+    if(d<=3){tmpA.copy(bed);tmpB.copy(bed);}
+    cT[i*3]=tmpA.r;cT[i*3+1]=tmpA.g;cT[i*3+2]=tmpA.b; cV[i*3]=tmpB.r;cV[i*3+1]=tmpB.g;cV[i*3+2]=tmpB.b;}
   geo.computeVertexNormals();
   geo.setAttribute('color',new THREE.BufferAttribute(new Float32Array(N*3),3));
-  var terrain=new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0}));
-  scene.add(terrain);
-  var C=function(h){return new THREE.Color(h);};
-  var TODAY=[[C(0x8f8a5c),C(0x767a4c)],[C(0x6f665c),C(0x93826c)],[C(0x7b684f),C(0x94805f)]];
-  var VISION=[[C(0x6d9150),C(0x587d44)],[C(0x5f8349),C(0x7a8f58)],[C(0x6b8f4c),C(0x82995a)]];
-  var tmpA=new THREE.Color(), tmpB=new THREE.Color();
-  function paint(g){var col=geo.attributes.color;
-    for(var i=0;i<N;i++){var zn=zone[i],s=shade[i];
-      tmpA.copy(TODAY[zn][0]).lerp(TODAY[zn][1],s); tmpB.copy(VISION[zn][0]).lerp(VISION[zn][1],s);
-      var k=g; if(zn===1&&pos.getY(i)<WL+3)k=0; /* lake bed stays rock */
-      tmpA.lerp(tmpB,k); col.setXYZ(i,tmpA.r,tmpA.g,tmpA.b);}
-    col.needsUpdate=true;}
-  /* plinth: the model sits on a base like a table-top exhibit */
+  scene.add(new THREE.Mesh(geo,new THREE.MeshPhongMaterial({vertexColors:true,flatShading:true,shininess:0})));
+  function paint(g){var c=geo.attributes.color.array;for(var i=0;i<N*3;i++)c[i]=cT[i]+(cV[i]-cT[i])*g;geo.attributes.color.needsUpdate=true;}
+
+  /* plinth with a margin that carries the scale bar and the north arrow */
   (function(){var m=new THREE.MeshLambertMaterial({color:0x2a3237,side:THREE.DoubleSide});
     function strip(pts){var n=pts.length,v=new Float32Array(n*6),idx=[];
-      for(var i=0;i<n;i++){v.set([pts[i][0],pts[i][1],pts[i][2],pts[i][0],BASE,pts[i][2]],i*6);
-        if(i<n-1){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
-      var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();
-      scene.add(new THREE.Mesh(g,m));}
+      for(var i=0;i<n;i++){v.set([pts[i][0],pts[i][1],pts[i][2],pts[i][0],BASE,pts[i][2]],i*6);if(i<n-1){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2);}}
+      var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();scene.add(new THREE.Mesh(g,m));}
     var e=[[],[],[],[]],sx=W/SX,sz=D/SZ,i,x,z;
     for(i=0;i<=SX;i++){x=-W/2+i*sx;e[0].push([x,height(x,-D/2),-D/2]);e[1].push([x,height(x,D/2),D/2]);}
     for(i=0;i<=SZ;i++){z=-D/2+i*sz;e[2].push([-W/2,height(-W/2,z),z]);e[3].push([W/2,height(W/2,z),z]);}
     e.forEach(strip);
-    var b=new THREE.Mesh(new THREE.BoxGeometry(W+60,16,D+60),new THREE.MeshLambertMaterial({color:0x20272b}));b.position.y=BASE-8;scene.add(b);
+    var b=new THREE.Mesh(new THREE.BoxGeometry(W+220,18,D+220),new THREE.MeshLambertMaterial({color:0x20272b}));b.position.y=BASE-9;scene.add(b);
+    var light=new THREE.MeshBasicMaterial({color:0xeef0ea}),dark=new THREE.MeshBasicMaterial({color:0x8a938c});
+    for(i=0;i<2;i++){var s=new THREE.Mesh(new THREE.BoxGeometry(250,5,16),i?dark:light);s.position.set(W/2-375+i*250,BASE+2.5,D/2+62);scene.add(s);}
+    var ar=new THREE.Mesh(new THREE.ConeGeometry(26,80,4),light);ar.rotation.x=-Math.PI/2;ar.position.set(0,BASE+6,-D/2-62);scene.add(ar);
   })();
 
   /* ---------- water ---------- */
-  var water=new THREE.Mesh(new THREE.PlaneGeometry(560,820),new THREE.MeshPhongMaterial({color:0x2c7f90,shininess:90,specular:0x9fd6e0,transparent:true,opacity:.9}));
-  water.rotation.x=-Math.PI/2; water.position.set(15,WL,-40); scene.add(water);
+  var waterMat=new THREE.MeshPhongMaterial({color:0x2c7f90,shininess:90,specular:0x9fd6e0,transparent:true,opacity:.92,side:THREE.DoubleSide});
+  function flatShape(p,y){var s=new THREE.Shape();p.forEach(function(q,i){if(i)s.lineTo(q[0],-q[1]);else s.moveTo(q[0],-q[1]);});
+    var g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);var m=new THREE.Mesh(g,waterMat);m.position.y=y;scene.add(m);return m;}
+  flatShape(LAKE,WL);
+  (function(){var p=SITE.pond.slice(0,-1),h=0;p.forEach(function(q){h+=height(q[0],q[1])/p.length;});flatShape(p,h+2.5);})();
+
+  /* ---------- ribbons draped on the terrain: roads, tracks, rail, stream, outline ---------- */
+  function inside(x,z){return Math.abs(x)<W/2-8&&Math.abs(z)<D/2-8;}
+  function ribbon(pts,width,color,lift,dash,gap){var v=[],idx=[],run=0,open=false,prevL=null,prevR=null,acc=0;
+    function push(a,b){v.push(a[0],a[1],a[2],b[0],b[1],b[2]);return v.length/3-2;}
+    for(var s=0;s<pts.length-1;s++){var a=pts[s],b=pts[s+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(L/14));
+      var nx=-(b[1]-a[1])/(L||1),nz=(b[0]-a[0])/(L||1);
+      for(var k=0;k<=n;k++){if(k===0&&s>0)continue;var t=k/n,x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;acc+=L/n;
+        var on=inside(x,z)&&(!dash||(acc%(dash+gap))<dash);
+        if(!on){open=false;continue;}
+        var lx=x+nx*width/2,lz=z+nz*width/2,rx=x-nx*width/2,rz=z-nz*width/2,y=Math.max(height(x,z),height(lx,lz),height(rx,rz))+lift;
+        var i0=push([lx,y,lz],[rx,y,rz]);if(open)idx.push(i0-2,i0,i0-1,i0-1,i0,i0+1);open=true;}}
+    if(!idx.length)return null;
+    var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(idx);g.computeVertexNormals();
+    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:color,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4}));scene.add(m);return m;}
+  SITE.roadsMain.forEach(function(r){ribbon(r,16,0xe6e1d4,3.2);});
+  SITE.roadsMinor.forEach(function(r){ribbon(r,10,0xd6d0c2,3);});
+  SITE.roadsTraced.forEach(function(r){ribbon(r,11,0xcfc9bb,3);});
+  SITE.haul.forEach(function(r){ribbon(r,9,0xbfa986,2.8);});
+  ribbon(SITE.rail,9,0x3d3530,3.4,26,12);
+  ribbon(SITE.stream,12,0x3a93a8,2.6);
+  var outline=ribbon(SITE.quarry,10,0xe2b24a,7,36,22);
 
   /* ---------- seeded random ---------- */
-  var seed=7; function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  var seed=11;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
   var dummy=new THREE.Object3D();
-  function inSolar(x,z){var m=DUMPS[0];return Math.hypot((x-m[0])/m[2],(z-m[1])/m[3])<.56;}
-  function inHub(x,z){return x>330&&x<600&&z>-90&&z<170;}
+  var SOLAR={c:[112,387],hx:150,hz:125};
+  function inSolar(x,z){return Math.abs(x-SOLAR.c[0])<SOLAR.hx+25&&Math.abs(z-SOLAR.c[1])<SOLAR.hz+25;}
+  var HUB=[SITE.office[0]+95,SITE.office[1]+30];
+  function nearHub(x,z){return Math.hypot(x-HUB[0],z-HUB[1])<120||Math.hypot(x-SITE.office[0],z-SITE.office[1])<70;}
+  function inSettle(x,z){return SITE.settle.some(function(s){return x>Math.min(s.a[0],s.b[0])-15&&x<Math.max(s.a[0],s.b[0])+15&&z>Math.min(s.a[1],s.b[1])-15&&z<Math.max(s.a[1],s.b[1])+15;});}
 
-  /* ---------- green cover: trees ---------- */
-  var treePts=[];
-  for(var k=0;k<9000&&treePts.length<1300;k++){var tx=(rnd()-.5)*(W-60),tz=(rnd()-.5)*(D-60),r=pitR(tx,tz),h=height(tx,tz),dh=dumpH(tx,tz),ok=false;
-    if(r<1){ok=r>.6&&h>WL+7;} else if(dh>2){ok=!inSolar(tx,tz)&&rnd()<.8;} else {ok=fbm(tx/170+3,tz/170+8)>.52&&rnd()<.5;}
-    if(ok&&!inHub(tx,tz))treePts.push([tx,h,tz,.7+rnd()*.7,rnd()]);}
-  var trees=new THREE.InstancedMesh(new THREE.ConeGeometry(7,21,6),new THREE.MeshPhongMaterial({flatShading:true,shininess:0}),treePts.length);
-  treePts.forEach(function(p,i){trees.setColorAt(i,new THREE.Color().setHSL(.27+p[4]*.07,.42,.26+p[4]*.1));});
-  if(trees.instanceColor)trees.instanceColor.needsUpdate=true;
-  scene.add(trees);
-  function setTrees(g){treePts.forEach(function(p,i){var s=clamp(g*1.6-p[4]*.6)*p[3]; dummy.position.set(p[0],p[1]+10.5*s,p[2]); dummy.rotation.set(0,0,0); dummy.scale.setScalar(Math.max(s,.0001)); dummy.updateMatrix(); trees.setMatrixAt(i,dummy.matrix);});
-    trees.instanceMatrix.needsUpdate=true; trees.visible=g>.01;}
+  /* ---------- buildings: settlements (approximate) and mine buildings ---------- */
+  (function(){var H=[];SITE.settle.forEach(function(s){for(var k=0;k<s.n;k++){var x=s.a[0]+(s.b[0]-s.a[0])*rnd(),z=s.a[1]+(s.b[1]-s.a[1])*rnd();if(inside(x,z))H.push([x,z,rnd(),rnd()]);}});
+    var m=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshLambertMaterial(),H.length);
+    var pal=[0xd9c9b0,0xc98d6a,0xe6dccb,0xb9b3a8,0xcf9f7c];
+    H.forEach(function(h,i){dummy.position.set(h[0],height(h[0],h[1])+7,h[1]);dummy.rotation.set(0,h[2]*Math.PI,0);dummy.scale.set(18+h[3]*14,14,14+h[2]*8);dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);m.setColorAt(i,new THREE.Color(pal[Math.floor(h[3]*pal.length)%pal.length]));});
+    if(m.instanceColor)m.instanceColor.needsUpdate=true;scene.add(m);
+    var o=SITE.office,grey=new THREE.MeshLambertMaterial({color:0xaab3b8});
+    [[0,0,46,16,22],[38,26,30,13,18],[-34,22,24,12,16]].forEach(function(b){var x=o[0]+b[0],z=o[1]+b[1],bx=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],b[4]),grey);bx.position.set(x,height(x,z)+b[3]/2,z);scene.add(bx);});
+  })();
 
-  /* ---------- solar park ---------- */
-  var panelPts=[],sm=DUMPS[0];
-  for(var px=sm[0]-sm[2]*.55;px<=sm[0]+sm[2]*.55;px+=34)for(var pz=sm[1]-sm[3]*.55;pz<=sm[1]+sm[3]*.55;pz+=15)
-    if(Math.hypot((px-sm[0])/sm[2],(pz-sm[1])/sm[3])<.5)panelPts.push([px,height(px,pz)+3,pz,rnd()]);
-  var panels=new THREE.InstancedMesh(new THREE.BoxGeometry(28,.8,8),new THREE.MeshPhongMaterial({color:0x2f5fa8,shininess:80,specular:0x9ab8e8}),panelPts.length);
-  scene.add(panels);
-  function setPanels(g){panelPts.forEach(function(p,i){var s=clamp(g*1.5-p[3]*.5); dummy.position.set(p[0],p[1],p[2]); dummy.rotation.set(.35,0,0); dummy.scale.set(Math.max(s,.0001),1,Math.max(s,.0001)); dummy.updateMatrix(); panels.setMatrixAt(i,dummy.matrix);});
-    panels.instanceMatrix.needsUpdate=true; panels.visible=g>.01;}
+  /* ---------- vegetation: existing scrub and trees (always), new planting (green cover option) ---------- */
+  var coneG=new THREE.ConeGeometry(8,24,6),treeMat=new THREE.MeshPhongMaterial({flatShading:true,shininess:0});
+  var base=[],plant=[];
+  for(var k=0;k<26000&&(base.length<900||plant.length<1150);k++){var tx=(rnd()-.5)*(W-40),tz=(rnd()-.5)*(D-40),d=lakeD(tx,tz);
+    if(d<6||inSettle(tx,tz)||nearHub(tx,tz))continue;
+    var q=inPoly(tx,tz,QUARRY),veg=fbm(tx/190+3,tz/190+8),e=[tx,height(tx,tz),tz,.75+rnd()*.7,rnd()];
+    if(q){ if(bareF(tx,tz)<.3&&veg>.56&&tx>lb[2]-40&&base.length<900&&rnd()<.5)base.push(e); else if(!inSolar(tx,tz)&&plant.length<1150)plant.push(e); }
+    else if(veg>.5&&rnd()<.42&&base.length<900)base.push(e);}
+  function forest(list,hue){var m=new THREE.InstancedMesh(coneG,treeMat,list.length);list.forEach(function(p,i){m.setColorAt(i,new THREE.Color().setHSL(hue+p[4]*.06,.4,.24+p[4]*.1));});if(m.instanceColor)m.instanceColor.needsUpdate=true;scene.add(m);return m;}
+  function grow(m,list,g){list.forEach(function(p,i){var s=clamp(g*1.6-p[4]*.6)*p[3];dummy.position.set(p[0],p[1]+12*s,p[2]);dummy.rotation.set(0,0,0);dummy.scale.setScalar(Math.max(s,.0001));dummy.updateMatrix();m.setMatrixAt(i,dummy.matrix);});m.instanceMatrix.needsUpdate=true;m.visible=g>.01;}
+  var baseTrees=forest(base,.24),plantTrees=forest(plant,.28); grow(baseTrees,base,1);
 
-  /* ---------- pit lake: fish cages and jetty ---------- */
-  var lake=new THREE.Group(); scene.add(lake);
-  var cageMat=new THREE.MeshLambertMaterial({color:0xf2efe6});
-  [[-18,-190],[8,-120],[30,-45],[48,35],[58,110],[10,-20],[70,40],[35,170]].forEach(function(c){
-    if(height(c[0],c[1])<WL-4){var t=new THREE.Mesh(new THREE.TorusGeometry(15,1.8,6,20),cageMat);t.rotation.x=Math.PI/2;t.position.set(c[0],WL+1,c[1]);lake.add(t);}});
-  (function(){var z=60,x=60;while(x<400&&height(x,z)<WL)x+=4; /* east shore */
-    var j=new THREE.Mesh(new THREE.BoxGeometry(70,2,9),new THREE.MeshLambertMaterial({color:0xc9b28a}));j.position.set(x-30,WL+1.6,z);lake.add(j);
-    lake.userData.pin=new THREE.Vector3(x-60,WL+14,z);})();
+  /* ---------- solar park on the flattest block of the south-east dump ---------- */
+  var panelPts=[];
+  for(var px=SOLAR.c[0]-SOLAR.hx;px<=SOLAR.c[0]+SOLAR.hx;px+=38)for(var pz=SOLAR.c[1]-SOLAR.hz;pz<=SOLAR.c[1]+SOLAR.hz;pz+=17)
+    if(inPoly(px,pz,QUARRY)&&lakeD(px,pz)>60)panelPts.push([px,height(px,pz)+5,pz,rnd()]);
+  var panels=new THREE.InstancedMesh(new THREE.BoxGeometry(32,1,10),new THREE.MeshPhongMaterial({color:0x2f5fa8,shininess:80,specular:0x9ab8e8}),panelPts.length);scene.add(panels);
+  function setPanels(g){panelPts.forEach(function(p,i){var s=clamp(g*1.5-p[3]*.5);dummy.position.set(p[0],p[1],p[2]);dummy.rotation.set(.35,0,0);dummy.scale.set(Math.max(s,.0001),1,Math.max(s,.0001));dummy.updateMatrix();panels.setMatrixAt(i,dummy.matrix);});panels.instanceMatrix.needsUpdate=true;panels.visible=g>.01;}
 
-  /* ---------- skill and livelihood hub ---------- */
-  var hub=new THREE.Group(); scene.add(hub);
-  var wall=new THREE.MeshLambertMaterial({color:0xe9e2d2}), roof=new THREE.MeshLambertMaterial({color:0xd9773f});
-  [[440,10,70,20,30],[440,80,46,14,24],[520,-40,30,9,16],[520,0,30,9,16],[520,40,30,9,16]].forEach(function(b){
-    var y=height(b[0],b[1]); var m=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],b[4]),wall);m.position.set(b[0],y+b[3]/2,b[1]);hub.add(m);
-    var r=new THREE.Mesh(new THREE.BoxGeometry(b[2]+6,3,b[4]+6),roof);r.position.set(b[0],y+b[3]+1.5,b[1]);hub.add(r);});
+  /* ---------- pit lake: fish cages and a jetty on the east shore ---------- */
+  var lake=new THREE.Group();scene.add(lake);
+  var cen=[0,0];LAKE.forEach(function(p){cen[0]+=p[0]/LAKE.length;cen[1]+=p[1]/LAKE.length;});
+  (function(){var cages=[],mat=new THREE.MeshLambertMaterial({color:0xf2efe6});
+    for(var z=lb[1];z<lb[3];z+=30)for(var x=lb[0];x<lb[2];x+=30){if(lakeD(x,z)<-52&&cages.every(function(c){return Math.hypot(c[0]-x,c[1]-z)>95;}))cages.push([x,z]);}
+    cages.slice(0,9).forEach(function(c){var t=new THREE.Mesh(new THREE.TorusGeometry(17,2,6,20),mat);t.rotation.x=Math.PI/2;t.position.set(c[0],WL+1.5,c[1]);lake.add(t);});
+    var j=SITE.jetty,best=null,bd=1e9;LAKE.forEach(function(p){var d=Math.hypot(p[0]-j[0],p[1]-j[1]);if(d<bd){bd=d;best=p;}});
+    var dx=cen[0]-best[0],dz=cen[1]-best[1],L=Math.hypot(dx,dz);dx/=L;dz/=L;
+    var jm=new THREE.Mesh(new THREE.BoxGeometry(90,3,11),new THREE.MeshLambertMaterial({color:0xc9b28a}));jm.position.set(best[0]+dx*36,WL+2.5,best[1]+dz*36);jm.rotation.y=-Math.atan2(dz,dx);lake.add(jm);
+    lake.userData.pin=new THREE.Vector3(cen[0],WL+26,cen[1]-40);})();
 
-  /* ---------- access road (today and vision) ---------- */
-  (function(){var pts=[];for(var x=W/2-10;x>=250;x-=30){var z=60+Math.sin(x/160)*40;pts.push(new THREE.Vector3(x,height(x,z)+2,z));}
-    var t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,5,5,false),new THREE.MeshLambertMaterial({color:0x4a4640}));scene.add(t);})();
+  /* ---------- skill and livelihood hub beside the existing mine buildings ---------- */
+  var hub=new THREE.Group();scene.add(hub);
+  (function(){var wall=new THREE.MeshLambertMaterial({color:0xe9e2d2}),roof=new THREE.MeshLambertMaterial({color:0xd9773f});
+    [[0,0,74,20,30],[4,58,48,14,24],[70,-22,30,10,16],[70,14,30,10,16],[70,50,30,10,16]].forEach(function(b){var x=HUB[0]+b[0],z=HUB[1]+b[1],y=height(x,z);
+      var m=new THREE.Mesh(new THREE.BoxGeometry(b[2],b[3],b[4]),wall);m.position.set(x,y+b[3]/2,z);hub.add(m);
+      var r=new THREE.Mesh(new THREE.BoxGeometry(b[2]+7,3.5,b[4]+7),roof);r.position.set(x,y+b[3]+1.7,z);hub.add(r);});})();
 
-  /* ---------- eco-park trail and viewing deck ---------- */
-  var trail=new THREE.Group(); scene.add(trail);
-  (function(){var pts=[],cx=20,cz=-30;
-    for(var a=0;a<Math.PI*2;a+=Math.PI/24){var rr=120;while(rr<700&&pitR(cx+Math.cos(a)*rr,cz+Math.sin(a)*rr)<1.13)rr+=8;
-      var x=cx+Math.cos(a)*rr,z=cz+Math.sin(a)*rr;pts.push(new THREE.Vector3(x,height(x,z)+2.5,z));}
-    var t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),200,3,5,true),new THREE.MeshLambertMaterial({color:0xe9dfc8}));trail.add(t);
-    var p=pts[26]; var d=new THREE.Mesh(new THREE.BoxGeometry(34,4,22),new THREE.MeshLambertMaterial({color:0xc9b28a}));d.position.set(p.x,p.y+3,p.z);trail.add(d);
-    trail.userData.pin=new THREE.Vector3(p.x,p.y+16,p.z);})();
+  /* ---------- eco-park trail around the lake, viewing deck near the reference point ---------- */
+  var trail=new THREE.Group();scene.add(trail);
+  (function(){var pts=[],n=LAKE.length;
+    for(var i=0;i<n;i+=2){var p=LAKE[i],dx=p[0]-cen[0],dz=p[1]-cen[1],L=Math.hypot(dx,dz),x=p[0],z=p[1],g=0;
+      while(lakeD(x,z)<42&&g++<40){x+=dx/L*6;z+=dz/L*6;}
+      pts.push(new THREE.Vector3(x,height(x,z)+4,z));}
+    var t=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,true),260,3.6,5,true),new THREE.MeshLambertMaterial({color:0xe9dfc8}));trail.add(t);
+    var best=pts[0],bd=1e9;pts.forEach(function(p){var d=Math.hypot(p.x-SITE.ref[0],p.z-SITE.ref[1]);if(d<bd){bd=d;best=p;}});
+    var dk=new THREE.Mesh(new THREE.BoxGeometry(40,5,26),new THREE.MeshLambertMaterial({color:0xc9b28a}));dk.position.set(best.x,best.y+3,best.z);trail.add(dk);
+    var so=pts[0];pts.forEach(function(p){if(p.z>so.z)so=p;});trail.userData.pin=new THREE.Vector3(so.x,so.y+22,so.z);})();
 
-  /* ---------- markers ---------- */
+  /* ---------- reference point marker ---------- */
+  (function(){var r=SITE.ref,y=height(r[0],r[1]),m=new THREE.MeshBasicMaterial({color:0xe2b24a});
+    var st=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.6,70,6),m);st.position.set(r[0],y+35,r[1]);scene.add(st);
+    var b=new THREE.Mesh(new THREE.SphereGeometry(9,12,10),m);b.position.set(r[0],y+74,r[1]);scene.add(b);})();
+
+  /* ---------- labels ---------- */
+  function V(p,lift){return new THREE.Vector3(p[0],height(p[0],p[1])+(lift||18),p[1]);}
+  function mid(line,f){var i=Math.floor((line.length-1)*f);return line[i];}
+  function firstInside(line){for(var i=line.length-1;i>=0;i--)if(inside(line[i][0],line[i][1]))return line[i];return line[0];}
+  var TAGS=[
+    {t:'24.17678° N, 86.25299° E',p:V(SITE.ref,88),ref:true},
+    {t:'Pit lake',p:new THREE.Vector3(cen[0],WL+14,cen[1]+120)},
+    {t:'Mine buildings',p:V(SITE.office,34)},
+    {t:'Abandoned rail spur',p:V(firstInside(SITE.rail.slice(0,-1)),22)},
+    {t:'Stream',p:V(mid(SITE.stream,.45),20)},
+    {t:'Pond',p:V([(SITE.pond[0][0]+SITE.pond[9][0])/2,(SITE.pond[0][1]+SITE.pond[9][1])/2],22)},
+    {t:'Road',p:V(mid(SITE.roadsMain[0],.42),22)},
+    {t:'Settlement',p:V([(SITE.settle[1].a[0]+SITE.settle[1].b[0])/2,(SITE.settle[1].a[1]+SITE.settle[1].b[1])/2],34)},
+    {t:'Settlement',p:V([(SITE.settle[0].a[0]+SITE.settle[0].b[0])/2,(SITE.settle[0].a[1]+SITE.settle[0].b[1])/2],34)},
+    {t:'Settlement',p:V([(SITE.settle[3].a[0]+SITE.settle[3].b[0])/2,(SITE.settle[3].a[1]+SITE.settle[3].b[1])/2],34)},
+    {t:'Benches and old workings',p:V(SITE.bare[0].c,26),today:true}
+  ];
+  TAGS.forEach(function(t){var e=document.createElement('div');e.className='tag'+(t.ref?' ref':'');e.textContent=t.t;labelsEl.appendChild(e);t.el=e;});
   var PINS=[
-    {k:'lake',c:'#3aa3b5',t:'Pit lake',p:lake.userData.pin,d:'The mined-out void already holds water. Options to discuss: fish farming in floating cages, water for irrigation, and a jetty for local recreation.'},
-    {k:'solar',c:'#3f6fb5',t:'Solar park',p:new THREE.Vector3(sm[0],sm[4]*VE+22,sm[1]),d:'The levelled overburden dump could carry ground-mounted solar. It would use part of the 39.87 ha reported as available for repurposing.'},
-    {k:'green',c:'#7fb069',t:'Green cover',p:new THREE.Vector3(DUMPS[1][0],DUMPS[1][4]*VE+26,DUMPS[1][1]),d:'Benches and dump slopes are stabilised and planted with native species. This reduces erosion and dust for neighbouring settlements.'},
-    {k:'hub',c:'#d9773f',t:'Skill and livelihood hub',p:new THREE.Vector3(450,40,20),d:'A training centre and market sheds near the mine entrance link reskilling with local value chains.'},
-    {k:'trail',c:'#e9dfc8',t:'Eco-park trail',p:trail.userData.pin,d:'A rim trail with a viewing deck opens the site to the public and shows the transformation.'}
+    {k:'solar',c:'#3f6fb5',t:'Solar park',p:V(SOLAR.c,46),d:'The south-east dump has the flattest ground inside the quarry outline. About eight hectares of ground-mounted solar are shown, a part of the 39.87 ha reported as available for repurposing.'},
+    {k:'lake',c:'#3aa3b5',t:'Fish farming and jetty',p:lake.userData.pin,d:'The flooded pit covers about 14 hectares in the satellite view. Options to discuss: fish farming in floating cages, water for irrigation, and a jetty on the east shore.'},
+    {k:'green',c:'#7fb069',t:'Green cover',p:V([lb[0]-150,cen[1]+60],40),d:'Benches, old workings and dump slopes inside the quarry outline are stabilised and planted with native species. This reduces erosion and dust for the neighbouring settlements.'},
+    {k:'hub',c:'#d9773f',t:'Skill and livelihood hub',p:V(HUB,52),d:'A training centre and market sheds beside the existing mine buildings, with direct access from the road on the north side.'},
+    {k:'trail',c:'#e9dfc8',t:'Eco-park trail',p:trail.userData.pin,d:'A trail of about two kilometres around the lake with a viewing deck at the north end, close to the reference point.'}
   ];
   var info=document.getElementById('info');
   PINS.forEach(function(p){var b=document.createElement('button');b.type='button';b.className='pin';b.textContent=p.t;b.style.setProperty('--dot',p.c);b.setAttribute('aria-pressed','false');
@@ -251,36 +331,49 @@ button.ctl:hover{border-color:var(--accent)}
       info.innerHTML='';var h=document.createElement('b');h.textContent=p.t;var s=document.createElement('span');s.textContent=p.d;info.appendChild(h);info.appendChild(s);});
     labelsEl.appendChild(b);p.el=b;});
   var north=document.createElement('div');north.className='north';north.textContent='N';labelsEl.appendChild(north);
-  var northP=new THREE.Vector3(0,14,-D/2-55), v=new THREE.Vector3();
+  var northP=new THREE.Vector3(0,BASE+30,-D/2-135);
+  var scale=document.createElement('div');scale.className='north';scale.textContent='500 m';labelsEl.appendChild(scale);
+  var scaleP=new THREE.Vector3(W/2-250,BASE+34,D/2+62), v=new THREE.Vector3();
 
   /* ---------- state ---------- */
-  var on={green:true,solar:true,lake:true,hub:true,trail:true}, cur={green:-1,solar:-1,lake:-1,hub:-1,trail:-1}, tTarget=1;
+  var on={green:true,solar:true,lake:true,hub:true,trail:true},cur={green:-1,solar:-1,lake:-1,hub:-1,trail:-1},tTarget=1,showTags=true;
   function apply(){var changed=false;
-    Object.keys(on).forEach(function(k){var goal=on[k]?tTarget:0; if(cur[k]<0){cur[k]=goal;changed=true;return;}
-      var d=goal-cur[k]; if(Math.abs(d)>.002){cur[k]+=d*(reduce?1:.12);changed=true;} else if(cur[k]!==goal){cur[k]=goal;changed=true;}});
+    Object.keys(on).forEach(function(k){var goal=on[k]?tTarget:0;if(cur[k]<0){cur[k]=goal;changed=true;return;}
+      var d=goal-cur[k];if(Math.abs(d)>.002){cur[k]+=d*(reduce?1:.12);changed=true;}else if(cur[k]!==goal){cur[k]=goal;changed=true;}});
     if(!changed)return;
-    paint(cur.green); setTrees(cur.green); setPanels(cur.solar);
-    lake.visible=cur.lake>.02; lake.children.forEach(function(o){o.scale.setScalar(Math.max(cur.lake,.001));});
-    hub.visible=cur.hub>.02; hub.children.forEach(function(o){o.scale.setScalar(Math.max(cur.hub,.001));});
-    trail.visible=cur.trail>.02; trail.traverse(function(o){if(o.material){o.material.transparent=true;o.material.opacity=cur.trail;}});
-    PINS.forEach(function(p){p.el.classList.toggle('off',cur[p.k]<.45);});
+    paint(cur.green);grow(plantTrees,plant,cur.green);setPanels(cur.solar);
+    lake.visible=cur.lake>.02;lake.children.forEach(function(o){o.scale.setScalar(Math.max(cur.lake,.001));});
+    hub.visible=cur.hub>.02;hub.children.forEach(function(o){o.scale.setScalar(Math.max(cur.hub,.001));});
+    trail.visible=cur.trail>.02;trail.traverse(function(o){if(o.material){o.material.transparent=true;o.material.opacity=cur.trail;}});
   }
   document.getElementById('time').addEventListener('input',function(e){tTarget=e.target.value/100;});
   Object.keys(on).forEach(function(k){document.getElementById('l-'+k).addEventListener('change',function(e){on[k]=e.target.checked;});});
+  document.getElementById('m-labels').addEventListener('change',function(e){showTags=e.target.checked;});
+  document.getElementById('m-outline').addEventListener('change',function(e){if(outline)outline.visible=e.target.checked;});
   var rotBtn=document.getElementById('rot');
   function syncRot(){rotBtn.textContent=controls.autoRotate?'Pause rotation':'Rotate model';rotBtn.setAttribute('aria-pressed',String(controls.autoRotate));}
-  rotBtn.addEventListener('click',function(){controls.autoRotate=!controls.autoRotate;syncRot();}); syncRot();
+  rotBtn.addEventListener('click',function(){controls.autoRotate=!controls.autoRotate;syncRot();});syncRot();
   document.getElementById('reset').addEventListener('click',function(){camera.position.copy(HOME);controls.target.copy(TARGET);});
   renderer.domElement.addEventListener('pointerdown',function(){if(controls.autoRotate){controls.autoRotate=false;syncRot();}});
 
   function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);
-    var wide=w>720; camera.aspect=w/h; camera.setViewOffset(w,h,wide?-170:0,wide?0:h*.2,w,h); camera.updateProjectionMatrix();}
-  window.addEventListener('resize',size); size();
+    var wide=w>720;camera.aspect=w/h;camera.setViewOffset(w,h,wide?-176:0,wide?0:h*.2,w,h);camera.updateProjectionMatrix();}
+  window.addEventListener('resize',size);size();
 
-  function place(el,p){v.copy(p).project(camera); var w=stage.clientWidth,h=stage.clientHeight, wide=w>720;
-    var x=(v.x*.5+.5)*w,y=(-v.y*.5+.5)*h; el.style.left=x+'px'; el.style.top=y+'px'; el.style.visibility=(v.z<1&&(!wide||x>370))?'visible':'hidden';}
-  function frame(){apply(); controls.update(); renderer.render(scene,camera);
-    PINS.forEach(function(p){place(p.el,p.p);}); place(north,northP); requestAnimationFrame(frame);}
+  /* place labels; a label that would cover an earlier one is hidden */
+  function project(p){v.copy(p).project(camera);var w=stage.clientWidth,h=stage.clientHeight;return {x:(v.x*.5+.5)*w,y:(-v.y*.5+.5)*h,ok:v.z<1};}
+  function layout(){var w=stage.clientWidth,wide=w>720,taken=[];
+    function put(el,p,show){var s=project(p),vis=show&&s.ok&&(!wide||s.x>372);
+      if(vis){var bw=(el.offsetWidth||80)/2+4,bh=(el.offsetHeight||22)+4,r=[s.x-bw,s.y-bh,s.x+bw,s.y];
+        for(var i=0;i<taken.length;i++){var t=taken[i];if(r[0]<t[2]&&r[2]>t[0]&&r[1]<t[3]&&r[3]>t[1]){vis=false;break;}}
+        if(vis)taken.push(r);}
+      el.style.left=s.x+'px';el.style.top=s.y+'px';el.classList.toggle('off',!vis);}
+    put(TAGS[0].el,TAGS[0].p,true);
+    PINS.forEach(function(p){put(p.el,p.p,cur[p.k]>.45);});
+    TAGS.slice(1).forEach(function(t){put(t.el,t.p,showTags&&!(t.today&&cur.green>.5));});
+    var a=project(northP);north.style.left=a.x+'px';north.style.top=a.y+'px';north.style.visibility=a.ok?'visible':'hidden';
+    var b=project(scaleP);scale.style.left=b.x+'px';scale.style.top=b.y+'px';scale.style.visibility=b.ok?'visible':'hidden';}
+  function frame(){apply();controls.update();renderer.render(scene,camera);layout();requestAnimationFrame(frame);}
   frame();
 })();
 </script>
